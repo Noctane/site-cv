@@ -1,0 +1,78 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  titre: string;
+  description: string;
+}
+
+const { titre, description } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titre}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+  </head>
+  <body>
+    <div class="page">
+      <header class="entete">
+        <a class="logo" href={base} aria-label="rndprt, accueil">rndprt<span class="orange">_</span></a>
+      </header>
+      <slot />
+      <footer class="pied">
+        <span>© {new Date().getFullYear()} Arnaud Prat</span>
+        <span>Construit avec Astro</span>
+      </footer>
+    </div>
+  </body>
+</html>
+
+<style>
+  .page {
+    max-width: calc(960px + 2 * 32px);
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  @media (max-width: 600px) {
+    .page {
+      padding: 0 20px;
+    }
+  }
+
+  .entete {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 24px;
+    min-height: 88px;
+  }
+
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: none;
+    font-family: var(--police-logo);
+    font-weight: 900;
+    font-size: 30px;
+    line-height: 1;
+  }
+
+  .pied {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 24px 0 40px;
+    border-top: 1px solid var(--filet);
+    font-size: 14px;
+    color: var(--discret-2);
+  }
+</style>

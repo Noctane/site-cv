@@ -1,0 +1,55 @@
+@import "@fontsource/inter/400";
+@import "@fontsource/inter/500";
+@import "@fontsource/inter/600";
+@import "@fontsource/big-shoulders-display/900";
+@import "@fontsource/dm-mono/400";
+
+/* Direction visuelle : docs/adr/0001-direction-visuelle-minimaliste-orange-en-detail.md */
+:root {
+  --fond: #ffffff;
+  --encre: #1a1a1a;
+  --discret: #5c5852;
+  --discret-2: #6b675f;
+  --filet: #eeece8;
+  --anneau: #e2dfd9;
+  --orange: #f2631f;
+  --orange-texte: #c2410c;
+
+  --police-texte: "Inter", system-ui, sans-serif;
+  --police-logo: "Big Shoulders Display", sans-serif;
+  --police-mono: "DM Mono", ui-monospace, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--encre);
+  font-family: var(--police-texte);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.orange {
+  color: var(--orange);
+}
