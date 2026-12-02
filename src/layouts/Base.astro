@@ -19,60 +19,21 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
   </head>
   <body>
-    <div class="page">
-      <header class="entete">
-        <a class="logo" href={base} aria-label="rndprt, accueil">rndprt<span class="orange">_</span></a>
+    <div class="mx-auto max-w-[1024px] px-5 sm:px-8">
+      <header class="flex min-h-22 flex-wrap items-center justify-between gap-x-6 gap-y-2">
+        <a
+          class="cible-tactile font-logo text-[30px] leading-none font-black no-underline"
+          href={base}
+          aria-label="rndprt, accueil">rndprt<span class="text-orange">_</span></a
+        >
       </header>
       <slot />
-      <footer class="pied">
+      <footer
+        class="flex flex-wrap justify-between gap-3 border-t border-filet pt-6 pb-10 text-sm text-discret-2"
+      >
         <span>© {new Date().getFullYear()} Arnaud Prat</span>
         <span>Construit avec Astro</span>
       </footer>
     </div>
   </body>
 </html>
-
-<style>
-  .page {
-    max-width: calc(960px + 2 * 32px);
-    margin: 0 auto;
-    padding: 0 32px;
-  }
-
-  @media (max-width: 600px) {
-    .page {
-      padding: 0 20px;
-    }
-  }
-
-  .entete {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px 24px;
-    min-height: 88px;
-  }
-
-  .logo {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    text-decoration: none;
-    font-family: var(--police-logo);
-    font-weight: 900;
-    font-size: 30px;
-    line-height: 1;
-  }
-
-  .pied {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 24px 0 40px;
-    border-top: 1px solid var(--filet);
-    font-size: 14px;
-    color: var(--discret-2);
-  }
-</style>
