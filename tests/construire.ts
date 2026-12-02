@@ -24,7 +24,12 @@ function environnementPropre(): NodeJS.ProcessEnv {
 }
 
 /** Construit le site sur un jeu de données de test (dossier sous tests/fixtures). */
-export type JeuDeTest = "valide" | "avec-photo" | "presentation-sans-accroche";
+export type JeuDeTest =
+  | "valide"
+  | "avec-photo"
+  | "presentation-sans-accroche"
+  | "poste-sans-employeur"
+  | "poste-date-mal-formee";
 
 export function construire(jeu: JeuDeTest): Construction {
   // Un dossier par construction : les fichiers de test tournent en parallèle.
