@@ -1,6 +1,6 @@
 ---
 # POSTE PROVISOIRE : à remplacer par le vrai contenu (ticket de contenu).
-intitule: UI/UX designer et responsable communication
+intitule: "UI/UX designer et responsable communication [provisoire]"
 employeur: "[PME provisoire]"
 ville: "[Ville]"
 debut: 2013-09

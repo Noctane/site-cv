@@ -2,7 +2,7 @@
 # POSTE PROVISOIRE : à remplacer par le vrai contenu (ticket de contenu).
 # Un fichier par Poste. Dates au format AAAA-MM ; sans « fin », le Poste est en cours.
 # L'Apprentissage (« Ce que j'en retiens ») est le texte sous l'en-tête : facultatif.
-intitule: Engineering manager
+intitule: "Engineering manager [provisoire]"
 employeur: "[Entreprise provisoire]"
 ville: "[Ville]"
 debut: 2023-01

@@ -1,6 +1,6 @@
 ---
 # POSTE PROVISOIRE : à remplacer par le vrai contenu (ticket de contenu).
-intitule: Développeur front-end
+intitule: "Développeur front-end [provisoire]"
 employeur: "[Entreprise provisoire]"
 ville: "[Ville]"
 debut: 2017-03

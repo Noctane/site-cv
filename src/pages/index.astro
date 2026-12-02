@@ -4,13 +4,13 @@ import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import PhotoProvisoire from "../components/PhotoProvisoire.astro";
 import Parcours from "../components/Parcours.astro";
-import { postesDuPlusRecent } from "../parcours";
+import { estEnCours, postesDuPlusRecentAuPlusAncien } from "../parcours";
 
 const presentation = await getEntry("presentation", "presentation");
 if (!presentation) throw new Error("Le fichier de présentation est introuvable.");
 const { photo, accroche, liens } = presentation.data;
-const postes = await postesDuPlusRecent();
-const posteEnCours = postes.find((poste) => !poste.data.fin);
+const postes = await postesDuPlusRecentAuPlusAncien();
+const posteEnCours = postes.find(estEnCours);
 ---
 <Base
   titre="Arnaud Prat : parcours"

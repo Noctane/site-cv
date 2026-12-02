@@ -1,6 +1,6 @@
 ---
 # POSTE PROVISOIRE : à remplacer par le vrai contenu (ticket de contenu).
-intitule: Lead développeur
+intitule: "Lead développeur [provisoire]"
 employeur: "[Entreprise provisoire]"
 ville: "[Ville]"
 debut: 2020-09

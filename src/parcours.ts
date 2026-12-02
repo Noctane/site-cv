@@ -3,9 +3,14 @@ import { getCollection, type CollectionEntry } from "astro:content";
 export type Poste = CollectionEntry<"postes">;
 
 /** Les Postes, du plus récent au plus ancien (par date de début). */
-export async function postesDuPlusRecent(): Promise<Poste[]> {
+export async function postesDuPlusRecentAuPlusAncien(): Promise<Poste[]> {
   const postes = await getCollection("postes");
-  return postes.sort((a, b) => b.data.debut.localeCompare(a.data.debut));
+  return postes.toSorted((a, b) => b.data.debut.localeCompare(a.data.debut));
+}
+
+/** Un Poste sans date de fin est en cours. */
+export function estEnCours(poste: Poste): boolean {
+  return !poste.data.fin;
 }
 
 const MOIS = [

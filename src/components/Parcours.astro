@@ -1,6 +1,6 @@
 ---
 import { render } from "astro:content";
-import { moisEnToutesLettres, type Poste } from "../parcours";
+import { estEnCours, moisEnToutesLettres, type Poste } from "../parcours";
 
 interface Props {
   postes: Poste[];
@@ -9,7 +9,7 @@ interface Props {
 const { postes } = Astro.props;
 
 /** Chaque Poste avec son Apprentissage mis en forme, s'il en a un. */
-const entrees = await Promise.all(
+const postesEtApprentissages = await Promise.all(
   postes.map(async (poste) => ({
     poste,
     Apprentissage: poste.body?.trim() ? (await render(poste)).Content : undefined,
@@ -24,18 +24,14 @@ const entrees = await Promise.all(
     <span aria-hidden="true" class="h-0.5 w-3.5 bg-orange"></span>Parcours
   </h2>
   {
-    entrees.map(({ poste, Apprentissage }) => (
+    postesEtApprentissages.map(({ poste, Apprentissage }) => (
       <article class="flex flex-wrap gap-x-12 gap-y-2 border-t border-filet py-9">
         <div class="flex-[0_0_170px] font-mono">
           <p class="text-[13px] leading-[1.6] text-discret-2">
             <time datetime={poste.data.debut}>{moisEnToutesLettres(poste.data.debut)}</time> à{" "}
-            {poste.data.fin ? (
-              <time datetime={poste.data.fin}>{moisEnToutesLettres(poste.data.fin)}</time>
-            ) : (
-              "aujourd'hui"
-            )}
+            {poste.data.fin ? <time datetime={poste.data.fin}>{moisEnToutesLettres(poste.data.fin)}</time> : "aujourd'hui"}
           </p>
-          {!poste.data.fin && (
+          {estEnCours(poste) && (
             <p class="mt-1.5 flex items-center gap-2 text-xs text-orange-texte">
               <span aria-hidden="true" class="size-1.5 rounded-full bg-orange" />
               En poste
