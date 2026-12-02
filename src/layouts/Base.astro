@@ -16,6 +16,8 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{titre}</title>
     <meta name="description" content={description} />
+    <!-- Contenu provisoire : pas d'indexation. Le ticket #10 en fait un réglage, le ticket #8 le lève. -->
+    <meta name="robots" content="noindex" />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
   </head>
   <body>

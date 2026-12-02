@@ -53,4 +53,8 @@ describe("page d'accueil", () => {
   it("n'affiche pas encore de lien vers le CV", () => {
     expect(page.body.textContent).not.toMatch(/\bCV\b/);
   });
+
+  it("demande à ne pas être indexée tant que le contenu est provisoire", () => {
+    expect(page.querySelector('meta[name="robots"]')?.getAttribute("content")).toBe("noindex");
+  });
 });
