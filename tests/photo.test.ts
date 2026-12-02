@@ -1,17 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { construire } from "./construire";
+import { construireSansErreur } from "./construire";
 
 describe("photo de la présentation", () => {
   it("affiche une photo provisoire tant que la présentation n'en déclare pas", () => {
-    const site = construire("valide");
+    const site = construireSansErreur("valide");
     const page = site.page();
     expect(page.querySelector('.photo [aria-label="Photo provisoire"]')).not.toBeNull();
     expect(page.querySelector(".photo img")).toBeNull();
   });
 
   it("affiche la photo déclarée dans la présentation", () => {
-    const site = construire("avec-photo");
-    if (!site.reussie) throw new Error(site.journal);
+    const site = construireSansErreur("avec-photo");
     const page = site.page();
     const photo = page.querySelector(".photo img");
     expect(photo?.getAttribute("alt")).toBe("Arnaud Prat");

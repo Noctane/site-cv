@@ -24,7 +24,9 @@ function environnementPropre(): NodeJS.ProcessEnv {
 }
 
 /** Construit le site sur un jeu de données de test (dossier sous tests/fixtures). */
-export function construire(jeu: string): Construction {
+export type JeuDeTest = "valide" | "avec-photo" | "presentation-sans-accroche";
+
+export function construire(jeu: JeuDeTest): Construction {
   // Un dossier par construction : les fichiers de test tournent en parallèle.
   const dossier = resolve(racine, ".cache-tests", `${jeu}-${process.pid}-${compteur++}`);
   const sortie = resolve(dossier, "dist");
@@ -51,4 +53,11 @@ export function construire(jeu: string): Construction {
     fichier,
     page: (chemin = "index.html") => parseHTML(fichier(chemin)).document,
   };
+}
+
+/** Construit le site et échoue avec le journal d'Astro si la construction rate. */
+export function construireSansErreur(jeu: JeuDeTest): Construction {
+  const site = construire(jeu);
+  if (!site.reussie) throw new Error(site.journal);
+  return site;
 }

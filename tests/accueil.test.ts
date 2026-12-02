@@ -1,14 +1,13 @@
 import { readdirSync } from "node:fs";
 import { beforeAll, describe, expect, it } from "vitest";
-import { construire, type Construction } from "./construire";
+import { construireSansErreur, type Construction } from "./construire";
 
 describe("page d'accueil", () => {
   let site: Construction;
   let page: Document;
 
   beforeAll(() => {
-    site = construire("valide");
-    if (!site.reussie) throw new Error(site.journal);
+    site = construireSansErreur("valide");
     page = site.page();
   });
 
