@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@import "@fontsource/inter/400";
+@import "@fontsource/inter/500";
+@import "@fontsource/inter/600";
+@import "@fontsource/big-shoulders-display/900";
+@import "@fontsource/dm-mono/400";
+
+/* Direction visuelle : docs/adr/0001-direction-visuelle-minimaliste-orange-en-detail.md */
+@theme {
+  --color-fond: #ffffff;
+  --color-encre: #1a1a1a;
+  --color-discret: #5c5852;
+  --color-discret-2: #6b675f;
+  --color-filet: #eeece8;
+  --color-anneau: #e2dfd9;
+  --color-orange: #f2631f;
+  --color-orange-texte: #c2410c;
+
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-logo: "Big Shoulders Display", sans-serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-fond text-encre antialiased;
+  }
+
+  :focus-visible {
+    @apply rounded-xs outline-2 outline-offset-3 outline-orange;
+  }
+}
+
+/* Zone tactile d'au moins 44 px pour les liens et boutons isolés. */
+@utility cible-tactile {
+  @apply inline-flex min-h-11 items-center;
+}
