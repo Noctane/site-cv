@@ -20,4 +20,21 @@ const presentation = defineCollection({
     }),
 });
 
-export const collections = { presentation };
+/** Année et mois, par exemple « 2021-03 » pour mars 2021. */
+const mois = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, "Date attendue au format AAAA-MM, par exemple 2021-03");
+
+/** Un fichier par Poste. L'Apprentissage, facultatif, est le corps du fichier. */
+const postes = defineCollection({
+  loader: glob({ base: `${contenu}/postes`, pattern: "*.md" }),
+  schema: z.object({
+    intitule: z.string().min(1),
+    employeur: z.string().min(1),
+    ville: z.string().min(1),
+    debut: mois,
+    /** Sans date de fin, le Poste est en cours. */
+    fin: mois.optional(),
+    texte: z.string().min(1),
+  }),
+});
+
+export const collections = { presentation, postes };

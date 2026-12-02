@@ -7,4 +7,6 @@ export default defineConfig({
   base: "/site-cv",
   cacheDir: process.env.ASTRO_CACHE_DIR ?? "./node_modules/.astro",
   vite: { plugins: [tailwindcss()] },
+  // Le Markdown s'affiche tel qu'il est écrit, comme les champs en tête de fichier (pas d'apostrophes courbes ajoutées).
+  markdown: { smartypants: false },
 });
