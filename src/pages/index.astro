@@ -4,11 +4,14 @@ import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import PhotoProvisoire from "../components/PhotoProvisoire.astro";
 import Parcours from "../components/Parcours.astro";
+import Competences from "../components/Competences.astro";
 import { estEnCours, postesDuPlusRecentAuPlusAncien } from "../parcours";
 
 const presentation = await getEntry("presentation", "presentation");
 if (!presentation) throw new Error("Le fichier de présentation est introuvable.");
 const { photo, accroche, liens } = presentation.data;
+const competences = await getEntry("competences", "competences");
+if (!competences) throw new Error("Le fichier des Compétences est introuvable.");
 const postes = await postesDuPlusRecentAuPlusAncien();
 const posteEnCours = postes.find(estEnCours);
 ---
@@ -44,5 +47,6 @@ const posteEnCours = postes.find(estEnCours);
       </div>
     </section>
     {postes.length > 0 && <Parcours postes={postes} />}
+    <Competences domaines={competences.data.domaines} />
   </main>
 </Base>

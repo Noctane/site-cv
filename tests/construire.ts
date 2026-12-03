@@ -29,7 +29,8 @@ export type JeuDeTest =
   | "avec-photo"
   | "presentation-sans-accroche"
   | "poste-sans-employeur"
-  | "poste-date-mal-formee";
+  | "poste-date-mal-formee"
+  | "domaine-sans-competences";
 
 export function construire(jeu: JeuDeTest): Construction {
   // Un dossier par construction : les fichiers de test tournent en parallèle.

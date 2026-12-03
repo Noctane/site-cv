@@ -1,0 +1,31 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  domaines: CollectionEntry<"competences">["data"]["domaines"];
+}
+
+const { domaines } = Astro.props;
+---
+<section id="competences" aria-labelledby="competences-titre" class="border-t border-filet pt-14 pb-16">
+  <h2
+    id="competences-titre"
+    class="mb-7 flex items-center gap-2.5 text-[13px] font-medium tracking-[0.08em] text-discret-2 uppercase"
+  >
+    <span aria-hidden="true" class="h-0.5 w-3.5 bg-orange"></span>Compétences
+  </h2>
+  <div class="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-x-12 gap-y-8 text-[15px] leading-[1.7]">
+    {
+      domaines.map(({ domaine, competences }) => (
+        <div>
+          <h3 class="mb-1.5 font-semibold">{domaine}</h3>
+          <ul class="flex flex-wrap text-discret [&>li+li]:before:px-1.5 [&>li+li]:before:content-['·'_/_'']">
+            {competences.map((competence) => (
+              <li>{competence}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</section>
