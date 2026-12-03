@@ -13,6 +13,7 @@ const { photo, accroche, liens } = presentation.data;
 const competences = await getEntry("competences", "competences");
 if (!competences) throw new Error("Le fichier des Compétences est introuvable.");
 const postes = await postesDuPlusRecentAuPlusAncien();
+if (postes.length === 0) throw new Error("Aucun Poste : ajouter au moins un fichier dans postes/.");
 const posteEnCours = postes.find(estEnCours);
 ---
 <Base
@@ -46,7 +47,7 @@ const posteEnCours = postes.find(estEnCours);
         </p>
       </div>
     </section>
-    {postes.length > 0 && <Parcours postes={postes} />}
+    <Parcours postes={postes} />
     <Competences domaines={competences.data.domaines} />
   </main>
 </Base>

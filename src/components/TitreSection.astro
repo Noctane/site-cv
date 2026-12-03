@@ -1,0 +1,18 @@
+---
+/* Titre de section : petit libellé en capitales, précédé d'un trait orange (ADR 0001). */
+interface Props {
+  id: string;
+  class?: string;
+}
+
+const { id, class: classe } = Astro.props;
+---
+<h2
+  id={id}
+  class:list={[
+    "flex items-center gap-2.5 text-[13px] font-medium tracking-[0.08em] text-discret-2 uppercase",
+    classe,
+  ]}
+>
+  <span aria-hidden="true" class="h-0.5 w-3.5 bg-orange"></span><slot />
+</h2>

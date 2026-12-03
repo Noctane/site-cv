@@ -1,19 +1,15 @@
 ---
-import type { CollectionEntry } from "astro:content";
+import TitreSection from "./TitreSection.astro";
+import type { Domaine } from "../competences";
 
 interface Props {
-  domaines: CollectionEntry<"competences">["data"]["domaines"];
+  domaines: Domaine[];
 }
 
 const { domaines } = Astro.props;
 ---
 <section id="competences" aria-labelledby="competences-titre" class="border-t border-filet pt-14 pb-16">
-  <h2
-    id="competences-titre"
-    class="mb-7 flex items-center gap-2.5 text-[13px] font-medium tracking-[0.08em] text-discret-2 uppercase"
-  >
-    <span aria-hidden="true" class="h-0.5 w-3.5 bg-orange"></span>Compétences
-  </h2>
+  <TitreSection id="competences-titre" class="mb-7">Compétences</TitreSection>
   <div class="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-x-12 gap-y-8 text-[15px] leading-[1.7]">
     {
       domaines.map(({ domaine, competences }) => (
