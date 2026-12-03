@@ -20,4 +20,10 @@ describe("validation du contenu", () => {
     expect(site.journal).toContain("debut");
     expect(site.journal).toContain("AAAA-MM");
   });
+
+  it("refuse de construire le site si un domaine n'a aucune Compétence", () => {
+    const site = construire("domaine-sans-competences");
+    expect(site.reussie).toBe(false);
+    expect(site.journal).toContain("competences");
+  });
 });

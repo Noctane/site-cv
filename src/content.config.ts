@@ -37,4 +37,19 @@ const postes = defineCollection({
   }),
 });
 
-export const collections = { presentation, postes };
+/** Les Compétences, rangées par domaine, dans l'ordre d'affichage. */
+const competences = defineCollection({
+  loader: glob({ base: contenu, pattern: "competences.md" }),
+  schema: z.object({
+    domaines: z
+      .array(
+        z.object({
+          domaine: z.string().min(1),
+          competences: z.array(z.string().min(1)).min(1),
+        }),
+      )
+      .min(1),
+  }),
+});
+
+export const collections = { presentation, postes, competences };

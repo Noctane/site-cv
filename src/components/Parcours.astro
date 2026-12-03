@@ -1,5 +1,6 @@
 ---
 import { render } from "astro:content";
+import TitreSection from "./TitreSection.astro";
 import { estEnCours, moisEnToutesLettres, type Poste } from "../parcours";
 
 interface Props {
@@ -17,12 +18,7 @@ const postesEtApprentissages = await Promise.all(
 );
 ---
 <section id="parcours" aria-labelledby="parcours-titre" class="pb-10">
-  <h2
-    id="parcours-titre"
-    class="mb-2 flex items-center gap-2.5 text-[13px] font-medium tracking-[0.08em] text-discret-2 uppercase"
-  >
-    <span aria-hidden="true" class="h-0.5 w-3.5 bg-orange"></span>Parcours
-  </h2>
+  <TitreSection id="parcours-titre" class="mb-2">Parcours</TitreSection>
   {
     postesEtApprentissages.map(({ poste, Apprentissage }) => (
       <article class="flex flex-wrap gap-x-12 gap-y-2 border-t border-filet py-9">
